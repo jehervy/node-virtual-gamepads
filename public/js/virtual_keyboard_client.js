@@ -15,7 +15,6 @@ require(["common"], function(common) {
             $('#inputOverlay').find('p').text(str).parent().addClass('active').redraw().removeClass('active');
         }
 
-
         function loadKeyboardLayout(layout, cb) {
             var fn = settings.ALL_KEYBOARDS[layout];
             if (fn == null) throw 'unknown layout: '+layout;
@@ -28,14 +27,11 @@ require(["common"], function(common) {
                 div.append(svg);
                 if (cb != null) cb();
             });
-
         }
-
 
         function init(cb) {
             loadKeyboardLayout(settings.keyboardLayout, cb);
         }
-
 
         require(["lib/domReady"], function (domReady) {
             domReady(function () {
